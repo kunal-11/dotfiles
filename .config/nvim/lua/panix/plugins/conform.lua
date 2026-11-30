@@ -15,18 +15,17 @@ return { -- Autoformat
 	opts = {
 		notify_on_error = false,
 		format_on_save = function(bufnr)
-			local disable_filetypes = { c = true, cpp = true }
-			if disable_filetypes[vim.bo[bufnr].filetype] then
-				return nil
-			else
-				return {
-					timeout_ms = 500,
-					lsp_format = "fallback",
-				}
-			end
+			vim.defer_fn(function()
+				if vim.api.nvim_buf_is_valid(bufnr) then
+					vim.lsp.semantic_tokens.force_refresh(bufnr)
+				end
+			end, 150)
+			return { timeout_ms = 500, lsp_format = "fallback" }
 		end,
 		formatters_by_ft = {
 			lua = { "stylua" },
+			c = { "clang_format" },
+			cpp = { "clang_format" },
 		},
 	},
 }

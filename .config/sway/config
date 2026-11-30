@@ -7,21 +7,26 @@ set $right l
 set $term ghostty
 set $menu fuzzel
 
-
-exec ~/.config/sway/wallpaper.sh
-exec waybar
-
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP SWAY_SOCK
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway SWAYSOCK DISPLAY=:0
+xwayland disable
+exec xwayland-satellite :0
 
 exec gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 exec gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 
+exec ~/.config/sway/wallpaper.sh
+exec waybar
+
 gaps inner 8
 
 ### Output configuration
-output "LG Electronics LG HDR 4K 0x00020F75" resolution 3840x2160@59.996Hz position 2560,0 scale 2
-output "Samsung Electric Company LC32G7xT H4ZR500026" resolution  2560x1440@239.958Hz position 0,0
+output HDMI-A-1 resolution 3840x2160@60.000Hz position 1920,0 scale 2 adaptive_sync on
+output DP-3 resolution 3840x2160@120.000Hz position 0,0 scale 2 adaptive_sync on
+# output "Dell Inc. DELL U4025QW BZSBLJ4" resolution 2560x1440@120.000Hz position 0,0 scale 1
+# output "LG Electronics LG HDR 4K 0x00020F75" resolution 3840x2160@59.996Hz position 2560,0 scale 2
+# output "Samsung Electric Company LC32G7xT H4ZR500026" resolution  2560x1440@239.958Hz position 0,0
 output eDP-1 disable
+output DP-4 disable
 
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
@@ -210,5 +215,7 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
     # Special key to take a screenshot with grim
-    # bindsym Print exec grim
+    bindsym $mod+p exec grim ~/screenshots/$(date +%Y%m%d_%H%M%S).png
+	bindsym $mod+Shift+p exec grim -g \"$(slurp)\" ~/screenshots/$(date +%Y%m%d_%H%M%S).png
+
 

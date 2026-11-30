@@ -1,4 +1,5 @@
 #!/usr/bin/env fish
-set -x NVD_BACKEND direct
+set -gx NVD_BACKEND direct
+set -gx DISPLAY :0
 
-exec sway --unsupported-gpu
+WLR_BACKENDS=drm,libinput exec sway --unsupported-gpu

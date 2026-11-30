@@ -11,7 +11,7 @@ return {
 			},
 		},
 		{ "mason-org/mason.nvim", opts = {} },
-		{ "j-hui/fidget.nvim",    opts = {} },
+		{ "j-hui/fidget.nvim", opts = {} },
 		"mason-org/mason-lspconfig.nvim",
 		{ "saghen/blink.cmp", version = "1.*" },
 	},
@@ -45,8 +45,7 @@ return {
 		local lspconfig = require("lspconfig")
 		require("mason-lspconfig").setup({
 			automatic_enable = true,
-			ensure_installed = {
-			},
+			ensure_installed = {},
 			handlers = {
 				function(server_name)
 					lspconfig[server_name].setup({ capabilities = capabilities })
@@ -68,10 +67,39 @@ return {
 			cmd = { "glsl_analyzer" },
 			capabilities = capabilities,
 			settings = {
-				glsl_analyzer = {}
-			}
+				glsl_analyzer = {},
+			},
 		})
 		vim.lsp.enable("glsl_analyzer")
+
+		vim.lsp.config("clice", {
+			cmd = { "clice", "serve" },
+			filetypes = { "c", "cpp" },
+			root_markers = {
+				"clice.toml",
+				".clang-tidy",
+				".clang-format",
+				"compile_commands.json",
+				"compile_flags.txt",
+				"configure.ac",
+				".git",
+			},
+
+			capabilities = vim.tbl_deep_extend("force", vim.lsp.protocol.make_client_capabilities(), {
+				textDocument = {
+					completion = {
+						editsNearCursor = true,
+					},
+					semanticTokens = {
+						multilineTokenSupport = true,
+					},
+				},
+				general = {
+					positionEncodings = { "utf-16" },
+				},
+			}),
+		})
+		vim.lsp.enable("clice")
 
 		vim.diagnostic.config({
 			virtual_text = true,
