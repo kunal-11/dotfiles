@@ -20,8 +20,9 @@ exec waybar
 gaps inner 8
 
 ### Output configuration
-output HDMI-A-1 resolution 3840x2160@60.000Hz position 1920,0 scale 2 adaptive_sync on
-output DP-3 resolution 3840x2160@120.000Hz position 0,0 scale 2 adaptive_sync on
+output HDMI-A-1 resolution 3840x2160@60.000Hz position 2560,0 scale 2 adaptive_sync on
+output DP-2 resolution  5120x2160@120.000Hz position 0,0 scale 2 adaptive_sync on
+# output DP-3 resolution 3840x2160@120.000Hz position 0,0 scale 2 adaptive_sync on
 # output "Dell Inc. DELL U4025QW BZSBLJ4" resolution 2560x1440@120.000Hz position 0,0 scale 1
 # output "LG Electronics LG HDR 4K 0x00020F75" resolution 3840x2160@59.996Hz position 2560,0 scale 2
 # output "Samsung Electric Company LC32G7xT H4ZR500026" resolution  2560x1440@239.958Hz position 0,0
