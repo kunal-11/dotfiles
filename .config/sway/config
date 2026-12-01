@@ -7,7 +7,9 @@ set $right l
 set $term ghostty
 set $menu fuzzel
 
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway SWAYSOCK DISPLAY=:0
+exec dbus-update-activation-environment \
+--systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway SWAYSOCK DISPLAY=:0
+
 xwayland disable
 exec xwayland-satellite :0
 
@@ -20,8 +22,20 @@ exec waybar
 gaps inner 8
 
 ### Output configuration
-output HDMI-A-1 resolution 3840x2160@60.000Hz position 2560,0 scale 2 adaptive_sync on
-output DP-2 resolution  5120x2160@120.000Hz position 0,0 scale 2 adaptive_sync on
+output 'Dell Inc. DELL U4025QW BZSBLJ4' {
+	resolution  5120x2160@120.000Hz 
+	position 0,0 
+	scale 2 
+	adaptive_sync on
+}
+
+output 'LG Electronics LG HDR 4K 0x00020F75' {
+	resolution 3840x2160@60.000Hz 
+	position 2560,0 
+	scale 2 
+	adaptive_sync off
+}
+
 # output DP-3 resolution 3840x2160@120.000Hz position 0,0 scale 2 adaptive_sync on
 # output "Dell Inc. DELL U4025QW BZSBLJ4" resolution 2560x1440@120.000Hz position 0,0 scale 1
 # output "LG Electronics LG HDR 4K 0x00020F75" resolution 3840x2160@59.996Hz position 2560,0 scale 2
